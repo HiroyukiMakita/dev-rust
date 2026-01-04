@@ -1,0 +1,7 @@
+{
+  "rust-analyzer.server.extraEnv": {
+    "RUSTUP_HOME": "${workspaceFolder}/.rustup",
+    "CARGO_HOME": "${workspaceFolder}/.cargo",
+    "PATH": "${workspaceFolder}/.cargo/bin:${workspaceFolder}/.devbox/nix/profile/default/bin:${env:PATH}"
+  }
+}
