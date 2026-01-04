@@ -1,6 +1,54 @@
 {
   "lockfile_version": "1",
   "packages": {
+    "evcxr@latest": {
+      "last_modified": "2025-12-16T16:49:59Z",
+      "resolved": "github:NixOS/nixpkgs/e8d16d2186d6ed9f047eb30948e97e7e01886d10#evcxr",
+      "source": "devbox-search",
+      "version": "0.21.1",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/0a8xpj3s8738qcrzxma70pjn9wi44i0v-evcxr-0.21.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/0a8xpj3s8738qcrzxma70pjn9wi44i0v-evcxr-0.21.1"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/fhbvsf5pxvcf5gng2q1xv87a1wnhdqf0-evcxr-0.21.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/fhbvsf5pxvcf5gng2q1xv87a1wnhdqf0-evcxr-0.21.1"
+        },
+        "x86_64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/za38wg0wnjlxia5kxm7dwbjmcic1znj4-evcxr-0.21.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/za38wg0wnjlxia5kxm7dwbjmcic1znj4-evcxr-0.21.1"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/8lgqxcrxa0v9qqcscz17sqznrsk6il9p-evcxr-0.21.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/8lgqxcrxa0v9qqcscz17sqznrsk6il9p-evcxr-0.21.1"
+        }
+      }
+    },
     "github:NixOS/nixpkgs/nixpkgs-unstable": {
       "last_modified": "2026-01-02T14:39:32Z",
       "resolved": "github:NixOS/nixpkgs/16c7794d0a28b5a37904d55bcca36003b9109aaa?lastModified=1767364772&narHash=sha256-fFUnEYMla8b7UKjijLnMe%2BoVFOz6HjijGGNS1l7dYaQ%3D"

@@ -1,22 +1,55 @@
 {
-    "nixpkgs": {
-        "overlays": [
-            "self: super: { rustup = super.rustup.overrideAttrs (_: { doCheck = false; }); }"
-        ]
-    },
-    "packages": [
-        "rustup",
-        "libiconv"
+  "nixpkgs": {
+    "overlays": [
+      "self: super: { rustup = super.rustup.overrideAttrs (_: { doCheck = false; }); }"
+    ]
+  },
+  "packages": [
+    "rustup",
+    "libiconv",
+    "evcxr@latest"
+  ],
+  "shell": {
+    "init_hook": [
+      "export RUSTUP_HOME=\"$DEVBOX_PROJECT_ROOT/.rustup\"",
+      "export CARGO_HOME=\"$DEVBOX_PROJECT_ROOT/.cargo\"",
+      "mkdir -p \"$RUSTUP_HOME\" \"$CARGO_HOME\"",
+      "export PATH=\"$CARGO_HOME/bin:$PATH\"",
+      "export LIBRARY_PATH=\"$LIBRARY_PATH:$DEVBOX_PROJECT_ROOT/nix/profile/default/lib\"",
+      "rustup toolchain list | grep -q stable || rustup toolchain install stable",
+      "if [ -f Cargo.toml ]; then cargo fetch; fi",
+
+      "PROJECT_NAME=$(basename \"$DEVBOX_PROJECT_ROOT\")",
+      "KERNEL_NAME=\"${PROJECT_NAME}-evcxr\"",
+      "BASE_KERNEL=\"$HOME/.local/share/jupyter/kernels/rust\"",
+      "KERNEL_DIR=\"$HOME/.local/share/jupyter/kernels/$KERNEL_NAME\"",
+
+      "evcxr_jupyter --install",
+
+      "rm -rf \"$KERNEL_DIR\"",
+      "cp -r \"$BASE_KERNEL\" \"$KERNEL_DIR\"",
+
+      "KERNEL_JSON=\"$KERNEL_DIR/kernel.json\"",
+      "if [ -f \"$KERNEL_JSON\" ]; then",
+      "  cat > \"$KERNEL_JSON\" << EOF",
+      "{",
+      "  \"argv\": [",
+      "    \"devbox\",",
+      "    \"run\",",
+      "    \"--config\",",
+      "    \"$DEVBOX_PROJECT_ROOT/devbox.json\",",
+      "    \"jupyter-kernel\",",
+      "    \"{connection_file}\"",
+      "  ],",
+      "  \"display_name\": \"Rust (devbox: $KERNEL_NAME)\",",
+      "  \"language\": \"rust\",",
+      "  \"interrupt_mode\": \"message\"",
+      "}",
+      "EOF",
+      "fi"
     ],
-    "shell": {
-        "init_hook": [
-            "export RUSTUP_HOME=\"$DEVBOX_PROJECT_ROOT/.rustup\"",
-            "export CARGO_HOME=\"$DEVBOX_PROJECT_ROOT/.cargo\"",
-            "mkdir -p \"$RUSTUP_HOME\" \"$CARGO_HOME\"",
-            "export PATH=\"$CARGO_HOME/bin:$PATH\"",
-            "export LIBRARY_PATH=\"$LIBRARY_PATH:$DEVBOX_PROJECT_ROOT/nix/profile/default/lib\"",
-            "rustup toolchain list | grep -q stable || rustup toolchain install stable",
-            "if [ -f Cargo.toml ]; then cargo fetch; fi"
-        ]
+    "scripts": {
+      "jupyter-kernel": "exec evcxr_jupyter --control_file \"$1\""
     }
+  }
 }
